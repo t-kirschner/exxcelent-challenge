@@ -33,4 +33,13 @@ public class CsvReader implements DataReader {
         }
         return rows;
     }
+
+    // Reading csv files directly from resources folder
+    public static CsvReader fromResource(String resourceName) throws IOException {
+        InputStream inputStream = CsvReader.class.getResourceAsStream("/" + resourceName);
+        if (inputStream == null) {
+            throw new FileNotFoundException("Resource not found: " + resourceName);
+        }
+        return new CsvReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
+    }
 }
